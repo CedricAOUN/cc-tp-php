@@ -79,6 +79,19 @@ class FormValidator
 
     return $errors;
   }
+  public static function messageFormValidate(string $message): array
+  {
+    $errors = [];
+
+    if (empty(trim($message))) {
+      $errors[] = "Le message ne peut pas être vide.";
+    }
+    if (strlen($message) > 500) {
+      $errors[] = "Le message ne peut pas dépasser 500 caractères.";
+    }
+
+    return $errors;
+  }
 }
 
 /* 

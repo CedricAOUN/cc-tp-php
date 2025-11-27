@@ -10,7 +10,7 @@ use ExoTransformation\Controller\LocationRouter;
 $sessionManager = new SessionManager();
 $locationRouter = new LocationRouter();
 $sessionManager->startSession();
-$pdoController = new PDOController();
+$pdoController = new PDOController('crypto');
 $formValidator = new FormValidator();
 $errors = [];
 $registrationEmail = $sessionManager->getSessionData('newly_registered_email');

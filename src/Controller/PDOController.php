@@ -13,9 +13,12 @@ class PDOController
   private $user = Config::DB_USER;
   private $pass = Config::DB_PASS;
 
-  public function __construct()
+  public function __construct(?string $dbname = null)
   {
     try {
+      if (isset($dbname)) {
+        $this->host .= "dbname=$dbname;";
+      }
       $this->pdo = new PDO($this->host, $this->user, $this->pass);
       $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     } catch (\PDOException $e) {
@@ -48,5 +51,17 @@ class PDOController
     $stmt = $this->pdo->prepare('SELECT * FROM users WHERE pseudo = ? OR email = ?');
     $stmt->execute([$username, $email]);
     return $stmt->rowCount() > 0;
+  }
+
+  public function getMessages(): array
+  {
+    $stmt = $this->pdo->query("SELECT id_commentaire, pseudo, message, DATE_FORMAT(date_enregistrement, '%d/%m/%Y à %T') AS date_fr FROM commentaire ORDER BY date_enregistrement DESC");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+  }
+  public function addMessage(string $pseudo, string $message): bool
+  {
+    $stmt = $this->pdo->prepare('INSERT INTO commentaire (pseudo, message, date_enregistrement) VALUES (?, ?, NOW())');
+    var_dump($stmt);
+    return $stmt->execute([$pseudo, $message]);
   }
 }

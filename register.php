@@ -10,7 +10,7 @@ use ExoTransformation\Controller\SessionManager;
 $sessionManager = new SessionManager();
 $sessionManager->startSession();
 
-$pdoController = new PDOController;
+$pdoController = new PDOController('crypto');
 $formValidator = new FormValidator;
 $locationRouter = new LocationRouter();
 $errors = [];
